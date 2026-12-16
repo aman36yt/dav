@@ -1,0 +1,471 @@
+DAV – IMPORTANT THEORY ANSWERS (8–10 MARKS)
+
+1.  GROUPWISE TRANSFORMATION IN PANDAS
+
+Q1. What is groupwise transformation? Explain how the groupby() function
+works in Pandas.
+
+Definition: Groupwise transformation is a technique in Pandas used to
+perform operations on individual groups of data and return a transformed
+result with the same number of rows as the original data.
+
+The groupby() function divides data into groups based on one or more
+columns.
+
+Working of groupby(): 1. Splitting: Divides the dataset into different
+groups based on a column. 2. Applying: Performs an operation on each
+group. 3. Combining: Combines the results into a single output.
+
+Example:
+
+import pandas as pd
+
+data = { ‘Name’: [‘A’, ‘B’, ‘C’, ‘D’], ‘Department’: [‘CSE’, ‘CSE’,
+‘ECE’, ‘ECE’], ‘Marks’: [80, 90, 70, 60] }
+
+df = pd.DataFrame(data) result =
+df.groupby(‘Department’)[‘Marks’].mean() print(result)
+
+Output: Department CSE 85.0 ECE 65.0
+
+Groupby operations: 1. Aggregation: Calculates summary values such as
+sum, mean, minimum or maximum. 2. Filtering: Selects groups based on a
+condition. 3. Transformation: Performs an operation on each group and
+returns a result having the same size as the original data.
+
+Groupwise transformation example:
+
+df[‘Average’] = df.groupby(‘Department’)[‘Marks’].transform(‘mean’)
+print(df)
+
+Output: Name Department Marks Average A CSE 80 85 B CSE 90 85 C ECE 70
+65 D ECE 60 65
+
+Advantages: 1. Helps analyse data category-wise. 2. Makes data analysis
+easier. 3. Helps identify patterns within groups. 4. Allows comparison
+between different groups. 5. Useful for calculating group averages and
+statistics.
+
+Conclusion: Groupwise transformation is useful when we want to calculate
+group-based values while keeping the original number of records
+unchanged.
+
+2.  MISSING VALUES HANDLING TECHNIQUES
+
+Q2. What are missing values? Explain different techniques used to handle
+missing values in Pandas.
+
+Definition: Missing values are data entries that are not available or
+recorded in a dataset. They are represented by NaN, None or NaT in
+Pandas.
+
+Causes: - Incorrect data entry. - Sensor or system failure. - Data
+collection errors. - Incomplete records. - Data transmission problems.
+
+Techniques for handling missing values:
+
+1.  Removing missing values: The dropna() function removes rows or
+    columns containing missing values. df.dropna()
+
+2.  Replacing with a constant value: The fillna() function replaces
+    missing values with a specified value. df.fillna(0)
+
+3.  Mean imputation: Missing numerical values are replaced with the mean
+    of the column. df[‘Marks’].fillna(df[‘Marks’].mean(), inplace=True)
+
+4.  Median imputation: Missing values are replaced with the median. It
+    is useful when data contains extreme values.
+    df[‘Marks’].fillna(df[‘Marks’].median(), inplace=True)
+
+5.  Mode imputation: Missing values are replaced with the most
+    frequently occurring value. It is useful for categorical data.
+    df[‘City’].fillna(df[‘City’].mode()[0], inplace=True)
+
+6.  Forward fill: The previous available value is used to fill missing
+    values. df.ffill()
+
+7.  Backward fill: The next available value is used to fill missing
+    values. df.bfill()
+
+8.  Interpolation: Interpolation estimates missing values using existing
+    data points. It is useful for time series data. df.interpolate()
+
+Advantages: 1. Improves data quality. 2. Increases accuracy of analysis.
+3. Avoids errors during calculations. 4. Helps produce reliable results.
+5. Makes datasets suitable for visualization and modelling.
+
+Conclusion: Missing value handling is an important step in data
+cleaning. Selecting the correct technique depends on the type of data
+and the reason for missing values.
+
+3.  PIVOT TABLE IN PANDAS
+
+Q3. What is a Pivot Table in Pandas? How is it different from a regular
+groupby aggregation?
+
+Definition: A Pivot Table is a data summarization tool in Pandas used to
+organize, summarize and analyse large datasets. It converts rows into
+columns and displays summarized values based on specified categories.
+
+Syntax: pd.pivot_table(data, values, index, columns, aggfunc)
+
+Parameters: - data: Input dataset. - values: Column to calculate. -
+index: Rows of the pivot table. - columns: Columns of the pivot table. -
+aggfunc: Aggregation function such as mean, sum or count.
+
+Example:
+
+import pandas as pd
+
+data = { ‘Department’: [‘CSE’, ‘CSE’, ‘ECE’, ‘ECE’], ‘Gender’: [‘Male’,
+‘Female’, ‘Male’, ‘Female’], ‘Salary’: [30000, 40000, 35000, 45000] }
+
+df = pd.DataFrame(data)
+
+table = pd.pivot_table( df, values=‘Salary’, index=‘Department’,
+columns=‘Gender’, aggfunc=‘mean’ )
+
+print(table)
+
+Output: Department Female Male CSE 40000 30000 ECE 45000 35000
+
+Difference between Pivot Table and Groupby:
+
+Pivot Table: - Creates a summarized table in row-column format. -
+Converts categories into columns. - Supports multiple dimensions
+easily. - Useful for comparing categories. - Uses pivot_table().
+
+Groupby: - Divides data into groups. - Groups data based on specified
+columns. - Useful for aggregation, filtering and transformation. - Uses
+groupby().
+
+Advantages: 1. Summarizes large datasets. 2. Makes comparison easier. 3.
+Organizes data into rows and columns. 4. Supports different aggregation
+functions. 5. Helps identify patterns and trends.
+
+Conclusion: Pivot tables are useful for summarizing and comparing data
+across multiple categories.
+
+4.  CROSS TABULATION (CROSSTAB)
+
+Q4. Explain cross-tabulation (crosstab) with an example. Mention its
+applications.
+
+Definition: Cross-tabulation, also called a crosstab, is a statistical
+technique used to analyse the relationship between two or more
+categorical variables.
+
+In Pandas, the pd.crosstab() function creates a frequency distribution
+table. It displays the number of observations belonging to different
+combinations of categories.
+
+Syntax: pd.crosstab(index, columns)
+
+Example:
+
+import pandas as pd
+
+data = { ‘Department’: [‘CSE’, ‘CSE’, ‘ECE’, ‘CSE’, ‘ECE’, ‘ECE’],
+‘Gender’: [‘Male’, ‘Female’, ‘Male’, ‘Male’, ‘Female’, ‘Male’] }
+
+df = pd.DataFrame(data)
+
+result = pd.crosstab( df[‘Department’], df[‘Gender’] )
+
+print(result)
+
+Output: Gender Female Male Department CSE 1 2 ECE 1 2
+
+Applications: 1. Business analysis: Compare sales across different
+regions. 2. Education: Analyse student results based on gender or
+department. 3. Marketing: Study customer preferences for different
+products. 4. Healthcare: Analyse diseases across different age groups.
+5. Survey analysis: Compare responses to different questions.
+
+Advantages: 1. Easy to understand categorical data. 2. Shows
+relationships between variables. 3. Helps compare different categories.
+4. Summarizes large amounts of data. 5. Useful for statistical analysis.
+
+Difference between Pivot Table and Crosstab:
+
+Pivot Table: - Used to summarize numerical data. - Uses
+pd.pivot_table(). - Supports sum, mean, count, etc. - Used for numerical
+comparisons.
+
+Crosstab: - Mainly used to summarize categorical data. - Uses
+pd.crosstab(). - By default, calculates frequency counts. - Used for
+category-wise comparisons.
+
+Conclusion: Crosstab is an important EDA technique that helps understand
+relationships between categorical variables through frequency tables.
+
+5.  TIME SERIES ANALYSIS
+
+Q5. What is Time Series Analysis? Explain its different types and
+characteristics with examples.
+
+Definition: Time Series Analysis is a statistical technique used to
+analyse data collected or recorded at different points in time. It helps
+identify patterns, trends and changes over time.
+
+Examples: - Daily temperature records. - Monthly sales of a company. -
+Hourly electricity consumption. - Yearly population growth.
+
+Types / Components of Time Series:
+
+1.  Trend: Trend refers to the long-term upward or downward movement in
+    data over time. Example: The sales of a company increasing every
+    year.
+
+2.  Seasonality: Seasonality refers to repeated patterns that occur at
+    regular intervals, such as daily, monthly or yearly. Example: Sales
+    of air conditioners increasing during summer.
+
+3.  Cyclicity: Cyclicity refers to long-term fluctuations in data that
+    occur over periods that are not necessarily fixed. Example: Changes
+    in business activities due to economic expansion and recession.
+
+4.  Irregularity (Noise): Irregularity refers to unexpected and random
+    variations in time series data. Example: Sudden changes in
+    electricity demand due to unexpected events.
+
+Types of Time Series Based on Variables:
+
+1.  Univariate time series: Contains observations of only one variable
+    over time. Example: Daily temperature.
+2.  Multivariate time series: Contains observations of multiple
+    variables over time. Example: Daily temperature, humidity and
+    rainfall.
+
+Importance: 1. Helps identify long-term trends. 2. Helps understand
+seasonal patterns. 3. Supports future forecasting. 4. Helps in
+decision-making. 5. Useful in business, finance, weather and electricity
+analysis.
+
+Conclusion: Time Series Analysis helps understand how data changes over
+time and is useful for identifying patterns and forecasting future
+values.
+
+6.  TIME-BASED INDEXING AND TIME SERIES VISUALIZATION
+
+Q6. Why is time-based indexing important in Time Series Analysis?
+Explain the typical plots used for visualizing time series.
+
+Time-based indexing: Time-based indexing means using date and time
+values as the index of a DataFrame instead of normal integer values. In
+Pandas, DatetimeIndex is commonly used.
+
+Example:
+
+import pandas as pd
+
+data = { ‘Date’: [‘2026-01-01’, ‘2026-01-02’, ‘2026-01-03’],
+‘Temperature’: [25, 27, 26] }
+
+df = pd.DataFrame(data) df[‘Date’] = pd.to_datetime(df[‘Date’])
+df.set_index(‘Date’, inplace=True) print(df)
+
+Importance: 1. Helps organize data chronologically. 2. Makes it easy to
+select data for specific dates. 3. Supports daily, monthly and yearly
+analysis. 4. Helps identify trends and seasonal patterns. 5. Makes
+resampling easier.
+
+Typical plots used in Time Series Analysis:
+
+1.  Line Plot: Displays changes in data over time. It helps identify
+    upward and downward trends.
+
+2.  Seasonal Plot: Displays seasonal patterns across different time
+    periods. It helps identify repeated monthly or yearly patterns.
+
+3.  Histogram: Displays the frequency distribution of time series
+    values. It helps understand the distribution of data.
+
+4.  Box Plot: Displays the median, quartiles and outliers. It helps
+    compare data distribution across months or seasons.
+
+Difference between normal indexing and time-based indexing:
+
+Normal indexing: - Uses integer values, such as 0, 1, 2, 3. - Cannot
+directly represent time periods. - Has limited time-based operations.
+
+Time-based indexing: - Uses date and time values, such as 01-01-2026. -
+Represents actual time periods. - Supports resampling and date
+selection.
+
+Conclusion: Time-based indexing and visualization help understand
+changes, patterns and trends in time series datasets.
+
+7.  DATA CLEANING ISSUES IN TIME SERIES
+
+Q7. List common data-cleaning issues found in time series datasets. How
+can missing timestamps be detected and fixed?
+
+Definition: Data cleaning is the process of identifying and correcting
+errors, missing values and inconsistencies in a time series dataset.
+
+Common data-cleaning issues: 1. Missing values: Some observations may
+not be recorded. 2. Duplicate timestamps: The same date and time may
+appear more than once. 3. Incorrect date formats: Dates may be stored in
+different formats. 4. Outliers: Unusual values may occur due to errors
+or unexpected events. 5. Missing timestamps: Some time intervals may be
+absent from the dataset.
+
+Detecting and fixing missing timestamps:
+
+Step 1: Convert date column. df[‘Date’] = pd.to_datetime(df[‘Date’])
+
+Step 2: Set date as index. df.set_index(‘Date’, inplace=True)
+
+Step 3: Detect missing values. print(df.isnull().sum())
+
+Step 4: Fill missing timestamps and values. df = df.asfreq(‘h’) df =
+df.ffill()
+
+Here, ‘h’ represents hourly frequency and ffill() fills missing values
+using the previous available value.
+
+Importance of data cleaning: 1. Improves data quality. 2. Removes
+duplicate records. 3. Handles missing observations. 4. Improves accuracy
+of analysis. 5. Helps in reliable forecasting.
+
+Conclusion: Data cleaning is essential in time series analysis because
+it ensures accurate and consistent data for further analysis.
+
+8.  UPSAMPLING AND DOWNSAMPLING
+
+Q8. What is the difference between upsampling and downsampling? Explain
+with an example.
+
+Upsampling: Upsampling is the process of increasing the frequency of
+time series data by creating additional time intervals. Example:
+Converting daily data into hourly data.
+
+Downsampling: Downsampling is the process of reducing the frequency of
+time series data by combining multiple observations into a lower
+frequency. Example: Converting hourly electricity data into daily data.
+
+Difference:
+
+Upsampling: - Increases data frequency. - Creates additional time
+intervals. - May require interpolation or filling. - Example: Daily to
+hourly.
+
+Downsampling: - Decreases data frequency. - Combines multiple
+observations. - Uses aggregation functions. - Example: Hourly to daily.
+
+Python examples:
+
+Upsampling: df.resample(‘30min’).ffill()
+
+It converts data into 30-minute intervals and fills new values using the
+previous observation.
+
+Downsampling: df.resample(‘D’).mean()
+
+It converts hourly data into daily average values.
+
+Applications: 1. Electricity consumption analysis. 2. Weather
+forecasting. 3. Stock market analysis. 4. Sales analysis. 5. Sensor data
+analysis.
+
+Conclusion: Upsampling increases the frequency of data, whereas
+downsampling reduces the frequency by summarizing observations.
+
+9.  RESAMPLING TIME SERIES DATA
+
+Q9. Explain the pandas command to resample hourly power data to daily
+mean power consumption.
+
+Definition: Resampling is a technique used in time series analysis to
+change the frequency of data from one time interval to another. It is
+performed using the resample() function in Pandas.
+
+Syntax: df.resample(‘D’).mean()
+
+Explanation: - df: Input DataFrame. - resample(): Changes the frequency
+of time series data. - ‘D’: Represents daily frequency. - mean():
+Calculates the average of values for each day.
+
+Example:
+
+import pandas as pd
+
+data = { ‘Power’: [100, 200, 150, 250, 300, 200] }
+
+dates = pd.date_range( start=‘2026-01-01’, periods=6, freq=‘12h’ )
+
+df = pd.DataFrame(data, index=dates) result = df.resample(‘D’).mean()
+print(result)
+
+Output: Power 2026-01-01 150.0 2026-01-02 225.0 2026-01-03 250.0
+
+Common resampling frequencies: - ‘h’: Hourly - ‘D’: Daily - ‘W’:
+Weekly - ‘ME’: Month end - ‘QE’: Quarter end - ‘YE’: Year end
+
+Advantages: 1. Helps summarize large datasets. 2. Makes daily and
+monthly comparisons easier. 3. Helps identify trends. 4. Reduces data
+complexity. 5. Useful for forecasting and visualization.
+
+Conclusion: Resampling is useful for converting high-frequency time
+series data into lower-frequency summaries for easier analysis.
+
+10. SEASONAL PATTERNS IN ELECTRICITY DEMAND
+
+Q10. After cleaning, indexing and resampling the OPSD time series, what
+key insights can be drawn about seasonal patterns in electricity demand?
+
+Definition: OPSD stands for Open Power System Data. It provides
+electricity-related datasets that can be used to analyse power
+consumption and production.
+
+Steps involved: 1. Load the OPSD CSV dataset. 2. Convert the date column
+into datetime format. 3. Handle missing values. 4. Remove duplicate
+records. 5. Set the date column as the DataFrame index. 6. Resample
+hourly data into daily or monthly data. 7. Visualize the data using line
+plots.
+
+Key insights:
+
+1.  Seasonal variation: Electricity demand may increase during summer
+    due to air conditioning and cooling systems.
+
+2.  Winter demand: Electricity demand may increase during winter due to
+    heating and lighting requirements.
+
+3.  Daily patterns: Demand may be higher during daytime and evening
+    compared to late-night hours.
+
+4.  Weekly patterns: Electricity consumption may differ between weekdays
+    and weekends because of changes in industrial and commercial
+    activities.
+
+5.  Long-term trends: Electricity demand may increase over time due to
+    population growth and industrial development.
+
+Applications: 1. Helps electricity companies plan power generation. 2.
+Supports electricity demand forecasting. 3. Helps manage power
+distribution. 4. Identifies seasonal consumption patterns. 5. Supports
+renewable energy planning.
+
+Conclusion: Time series analysis of OPSD data helps understand
+electricity demand patterns and supports efficient power management.
+
+FINAL REVISION – IMPORTANT QUESTIONS
+
+1.  Q27 – Groupwise transformation.
+2.  Q24 – Groupby function.
+3.  Q28 – Pivot table.
+4.  Q29 – Crosstab.
+5.  Q35 – Missing values and data cleaning.
+6.  Q33 – Time series characteristics.
+7.  Q32 – Univariate time series.
+8.  Q34 – Time-based indexing.
+9.  Q39 – Upsampling and downsampling.
+10. Q40 – Resampling.
+11. Q41 – Seasonal patterns.
+12. Q37 – Time series plots.
+
+STUDY SUGGESTION: Prepare Questions 1–5 first, then Questions 6–10.
+These cover the important topics listed and their related question-bank
+concepts.
